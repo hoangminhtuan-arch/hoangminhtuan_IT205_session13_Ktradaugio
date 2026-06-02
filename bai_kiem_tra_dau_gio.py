@@ -79,6 +79,7 @@ Nhập lựa chọn của bạn (1-5): ''')
             if not found:
                 print(f"Không tìm thấy xe có ID {id_find}!")
         case "4":
+            found = False
             while True:
                 try:
                     id_deleted = int(input("Nhap ID can xoa: "))
@@ -90,8 +91,10 @@ Nhập lựa chọn của bạn (1-5): ''')
                 if(v["id"] == id_deleted):
                     vehicle.remove(v)
                     print(f"Da xoa xe co ID {v['id']}")
-                else:
-                    print("Không tìm thấy xe để xóa!")
+                    found = True
+                    break
+            if not found:
+                print("Không tìm thấy xe để xóa!")
         case "5":
             print("Thoat chuong trinh!!!")
             break
